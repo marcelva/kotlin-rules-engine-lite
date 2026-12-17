@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:GermanyRuleSetProvider.kt$GermanyRuleSetProvider$16</ID>
+    <ID>MagicNumber:GermanyRuleSetProvider.kt$GermanyRuleSetProvider$18</ID>
+    <ID>MagicNumber:LogicalOpSetProvider.kt$LogicalOpSetProvider$12</ID>
+    <ID>MagicNumber:LogicalOpSetProvider.kt$LogicalOpSetProvider$18</ID>
+    <ID>MagicNumber:USARuleSetProvider.kt$USARuleSetProvider$16</ID>
+    <ID>MagicNumber:USARuleSetProvider.kt$USARuleSetProvider$18</ID>
+    <ID>MaxLineLength:JsonRuleSetDSL.kt$JsonRuleSetDSL$?:</ID>
+    <ID>MaxLineLength:PersonRuleSetSupplierLoadTest.kt$PersonRuleSetSupplierLoadTest$personRuleSetSupplier.evaluate(PersonAction.CAN_DRINK_BEER.name, fact = Person(lastName = "${testInfo.displayName}", age = 18, country = Country.DE))</ID>
+    <ID>MaxLineLength:PersonRuleSetSupplierTest.kt$PersonRuleSetSupplierTest$val isMrAdalbertAllowedToDrink = personRuleSetSupplier.evaluate(PersonAction.CAN_DRINK_BEER.name, fact= mrAdalbert)</ID>
+    <ID>MaxLineLength:RuleSetDSL.kt$AnyOfRule$val content = alternatives.joinToString(prefix = "[", postfix = "]") { it.rules.joinToString(prefix = "[", postfix = "]") }</ID>
+    <ID>NewLineAtEndOfFile:Country.kt$de.vaterott.api.domain.Country.kt</ID>
+    <ID>NewLineAtEndOfFile:IsSameDayRule.kt$de.vaterott.domain.rules.IsSameDayRule.kt</ID>
+    <ID>NewLineAtEndOfFile:IsSameDayRuleTest.kt$de.vaterott.domain.rules.IsSameDayRuleTest.kt</ID>
+    <ID>NewLineAtEndOfFile:LastNamePrefixRule.kt$de.vaterott.domain.rules.LastNamePrefixRule.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonAction.kt$de.vaterott.api.domain.PersonAction.kt</ID>
+    <ID>NewLineAtEndOfFile:PersonRuleSetSupplier.kt$de.vaterott.domain.PersonRuleSetSupplier.kt</ID>
+    <ID>NewLineAtEndOfFile:Rule.kt$de.vaterott.api.korulite.Rule.kt</ID>
+    <ID>NewLineAtEndOfFile:RuleSet.kt$de.vaterott.api.korulite.RuleSet.kt</ID>
+    <ID>NewLineAtEndOfFile:RuleSetSupplier.kt$de.vaterott.api.korulite.RuleSetSupplier.kt</ID>
+    <ID>NewLineAtEndOfFile:SameAgeRule.kt$de.vaterott.domain.rules.SameAgeRule.kt</ID>
+    <ID>WildcardImport:PersonRuleSetSupplierLoadTest.kt$import org.junit.jupiter.api.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
