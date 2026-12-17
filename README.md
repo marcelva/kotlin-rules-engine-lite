@@ -203,7 +203,7 @@ mvn -pl domain exec:java@generate-ruleset-catalog -Druleset.catalog.output=targe
 From the repository root:
 
 ```bash
-mvn test
+mvn clean verify
 ```
 
 Modules:
@@ -211,6 +211,11 @@ Modules:
 - `domain` – concrete rules and providers
 - `config` – configuration module
 - `rest` – integration module dependencies
+
+GitHub Actions also runs dependency review on pull requests, CodeQL for Java/Kotlin,
+and Detekt/ktlint checks. The Detekt and ktlint baselines record existing findings;
+new findings fail CI. Dependency graph submission runs after successful builds on
+pushes to `main`.
 
 ---
 
