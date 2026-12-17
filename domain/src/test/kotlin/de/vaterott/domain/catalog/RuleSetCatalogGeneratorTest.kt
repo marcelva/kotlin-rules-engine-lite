@@ -3,8 +3,8 @@ package de.vaterott.domain.catalog
 import de.vaterott.domain.rulesets.GermanyRuleSetProvider
 import de.vaterott.domain.rulesets.LogicalOpSetProvider
 import de.vaterott.domain.rulesets.USARuleSetProvider
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
-import kotlin.test.assertContains
 
 class RuleSetCatalogGeneratorTest {
 
@@ -18,10 +18,13 @@ class RuleSetCatalogGeneratorTest {
             )
         )
 
-        assertContains(markdown, "# Business RuleSet Katalog")
-        assertContains(markdown, "🇩🇪 Deutschland")
-        assertContains(markdown, "Bierfreigabe")
-        assertContains(markdown, "Mindestalter 16 Jahre")
-        assertContains(markdown, "oder")
+        assertThat(markdown)
+            .contains(
+                "# Business RuleSet Katalog",
+                "🇩🇪 Deutschland",
+                "Bierfreigabe",
+                "Mindestalter 16 Jahre",
+                "oder"
+            )
     }
 }

@@ -1,5 +1,5 @@
 package de.vaterott.api.korulite
 
-interface Rule<T> {
+fun interface Rule<T> {
     fun evaluate(fact: T): Boolean
 }

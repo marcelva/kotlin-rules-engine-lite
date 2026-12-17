@@ -9,11 +9,7 @@ fun <T> combineWithOr(builder: OrRuleSetBuilder<T>.() -> Unit): RuleSet<T> {
 }
 
 class AnyOfRule<T>(val alternatives: List<RuleSet<T>>) : Rule<T> {
-    override fun evaluate(fact: T): Boolean {
-        return alternatives.any { ruleSet ->
-            ruleSet.rules.all { rule -> rule.evaluate(fact) }
-        }
-    }
+    override fun evaluate(fact: T): Boolean = alternatives.any { it.evaluate(fact) }
 
     override fun toString(): String {
         val content = alternatives.joinToString(prefix = "[", postfix = "]") { it.rules.joinToString(prefix = "[", postfix = "]") }
@@ -25,7 +21,6 @@ class OrRuleSetBuilder<T> {
     val ruleSets = mutableListOf<RuleSet<T>>()
 
     fun add(ruleSet: RuleSet<T>) {
-        println("Adding ruleSet: $ruleSet")
         ruleSets.add(ruleSet)
     }
 }
