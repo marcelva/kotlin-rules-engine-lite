@@ -65,9 +65,7 @@ val result = canDrinkBeerDE.evaluate(Person(17, Country.DE, "Schmidt"))
 A single condition.
 
 ```kotlin
-interface Rule<T> {
-    fun evaluate(fact: T): Boolean
-}
+val adultRule = Rule<Person> { person -> person.age >= 18 }
 ```
 
 ### `RuleSet<T>`
@@ -84,7 +82,7 @@ Type-safe Kotlin DSL to define a rule set.
 
 ```kotlin
 val adultsOnly = ruleSet<Person> {
-    rule(MinAgeRule(18))
+    rule { person -> person.age >= 18 }
 }
 ```
 
@@ -146,13 +144,10 @@ val json = """
 """.trimIndent()
 
 val factories: Map<String, (String) -> Rule<Person>> = mapOf(
-    "country" to { expected -> object : Rule<Person> {
-        override fun evaluate(fact: Person): Boolean = fact.country.name == expected
-    } },
-    "eyeColor" to { expected -> object : Rule<Person> {
-        override fun evaluate(fact: Person): Boolean =
-            fact.eyeColor.equals(expected, ignoreCase = true)
-    } }
+    "country" to { expected -> Rule { person -> person.country.name == expected } },
+    "eyeColor" to { expected ->
+        Rule { person -> person.eyeColor.equals(expected, ignoreCase = true) }
+    }
 )
 
 val ruleSetsByName = JsonRuleSetDSL.fromJson(json, factories)

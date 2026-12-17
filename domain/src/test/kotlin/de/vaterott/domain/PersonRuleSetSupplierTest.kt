@@ -30,7 +30,7 @@ class PersonRuleSetSupplierTest {
     @Test
     fun canDriveRight() {
         val mrSmith = personRuleSetSupplier.evaluate(PersonAction.CAN_DRIVE_RIGHT.name, fact = mrSmith)
-        assertThat(mrSmith).describedAs("Mr Smith sollte auf der rechten Seiten der Straße fahren können").isFalse()
+        assertThat(mrSmith).describedAs("Mr Smith sollte auf der rechten Seiten der Straße fahren können").isTrue()
 
         val mrAdalbert = personRuleSetSupplier.evaluate(PersonAction.CAN_DRIVE_RIGHT.name, fact = mrAdalbert)
         assertThat(mrAdalbert).describedAs("Mr Adalbert sollte auf der rechten Seiten der Straße fahren können")
